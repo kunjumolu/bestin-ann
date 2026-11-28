@@ -987,7 +987,7 @@ export default function LandingPage({ preloadedBundle }) {
               JUBIN JOSE
             </h2>
             <p className="font-cormorant text-sm sm:text-[15px] font-bold text-[#0d1613] leading-normal mt-1">
-              Son of Jose K D &amp; Roselind Jose
+              S/o Jose K D &amp; Roselind Jose
             </p>
             <p className="font-cormorant text-sm sm:text-[15px] font-bold text-[#0d1613] leading-normal mt-0.5">
 
@@ -1019,7 +1019,7 @@ export default function LandingPage({ preloadedBundle }) {
               SALINY LAL
             </h2>
             <p className="font-cormorant text-sm sm:text-[15px] font-bold text-[#0d1613] leading-normal mt-1">
-              Daughter of Lal KP  &amp; Betsy Lal
+              D/o Lal KP  &amp; Betsy Lal
             </p>
             <p className="font-cormorant text-sm sm:text-[15px] font-bold text-[#0d1613] leading-normal mt-0.5">
 
