@@ -1093,6 +1093,32 @@ export default function LandingPage({ preloadedBundle }) {
         </div>
       )}
 
+      {/* Upward swipe / scroll prompt 4-chevron arrows on right side during Venue Card details section */}
+      {isVenueCardActive && (
+        <div
+          className="absolute top-[54%] right-2.5 min-[380px]:right-3.5 sm:right-6 md:right-8 -translate-y-1/2 flex flex-col items-center pointer-events-none z-20 transition-opacity duration-300"
+          style={{
+            opacity: b7Opacity,
+            transform: `translate3d(0, calc(-50% + ${b7Y}px), 0)`,
+          }}
+        >
+          <svg
+            className="w-5 min-[360px]:w-[22px] sm:w-6 h-auto text-white/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.3)] animate-pulse"
+            viewBox="0 0 24 64"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M 3 13 L 12 4 L 21 13" />
+            <path d="M 3 28 L 12 19 L 21 28" />
+            <path d="M 3 43 L 12 34 L 21 43" />
+            <path d="M 3 58 L 12 49 L 21 58" />
+          </svg>
+        </div>
+      )}
+
       {/* Full-screen warm wedding beige background that smoothly fades in when sliding pass half screen (z-25) */}
       <div
         ref={beigeBackdropRef}
