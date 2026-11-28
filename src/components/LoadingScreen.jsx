@@ -13,6 +13,12 @@ export default function LoadingScreen({
   const [loadedBundle, setLoadedBundle] = useState(null);
   const [imgLoaded, setImgLoaded] = useState(false);
 
+  const hasUserRequestedOpenRef = useRef(false);
+  const onStartExperienceRef = useRef(onStartExperience);
+  useEffect(() => {
+    onStartExperienceRef.current = onStartExperience;
+  }, [onStartExperience]);
+
   const onLoadingImageReadyRef = useRef(onLoadingImageReady);
   useEffect(() => {
     onLoadingImageReadyRef.current = onLoadingImageReady;
@@ -33,6 +39,11 @@ export default function LoadingScreen({
         setProgress(100);
         setLoadedBundle(bundle);
         setIsComplete(true);
+
+        // If the user already tapped the screen while loading, open immediately upon finish
+        if (hasUserRequestedOpenRef.current && onStartExperienceRef.current) {
+          onStartExperienceRef.current(bundle);
+        }
       }
     });
 
@@ -52,8 +63,30 @@ export default function LoadingScreen({
     };
   }, []);
 
+  const handleScreenClick = (e) => {
+    // Avoid triggering experience when clicking the mute/speaker button
+    if (e.target.closest('button[data-music-toggle="true"]')) {
+      return;
+    }
+
+    if (isComplete && loadedBundle) {
+      if (onStartExperienceRef.current) {
+        onStartExperienceRef.current(loadedBundle);
+      }
+    } else {
+      // Remember that user wanted to open; it will open as soon as loading completes
+      hasUserRequestedOpenRef.current = true;
+    }
+  };
+
   return (
-    <div className="relative w-full h-full mx-auto overflow-hidden bg-gradient-to-b from-[#f9f7f2] via-[#f3ede2] to-[#e8e0d0] select-none">
+    <div
+      onClick={handleScreenClick}
+      role="button"
+      tabIndex={0}
+      aria-label={isComplete ? "Tap anywhere to open invitation" : "Loading invitation"}
+      className="relative w-full h-full mx-auto overflow-hidden bg-gradient-to-b from-[#f9f7f2] via-[#f3ede2] to-[#e8e0d0] select-none cursor-pointer"
+    >
       {/* Background Image: loading.webp with high priority, instant load, and smooth fade-in */}
       <img
         src="/loading.webp"
@@ -66,13 +99,13 @@ export default function LoadingScreen({
             onLoadingImageReadyRef.current();
           }
         }}
-        className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ${
+        className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 pointer-events-none ${
           imgLoaded ? 'opacity-100' : 'opacity-0'
         }`}
       />
 
       {/* Minimal 2D Text directly on the sky (approx. 14% to 35% from top) */}
-      <div className="absolute top-[max(15%,calc(env(safe-area-inset-top)+2rem))] inset-x-4 flex flex-col items-center justify-center text-center z-10">
+      <div className="absolute top-[max(15%,calc(env(safe-area-inset-top)+2rem))] inset-x-4 flex flex-col items-center justify-center text-center z-10 pointer-events-none">
         {/* Subtle 2D Subtitle */}
         <p className="font-cinzel tracking-[0.3em] text-[10px] sm:text-[11px] uppercase text-stone-700 font-semibold mb-1">
           Wedding Invitation
@@ -102,19 +135,19 @@ export default function LoadingScreen({
 
               {/* Simple 2D loading text */}
               <p className="font-script text-xl text-stone-700 mt-1">
-                Loading our love story...
+                {hasUserRequestedOpenRef.current ? "Opening shortly..." : "Loading our love story..."}
               </p>
             </div>
           ) : (
-            /* Simple 2D Open Invitation in Great Vibes Font */
-            <div className="flex flex-col items-center">
-              <button
-                onClick={() => onStartExperience(loadedBundle)}
-                className="py-1 px-4 text-stone-900 hover:text-stone-700 font-script text-3xl sm:text-4xl transition-opacity active:opacity-60 cursor-pointer flex flex-col items-center group"
-              >
-                <span>Open Invitation</span>
-                <span className="w-16 h-[1px] bg-stone-800 mt-0.5 group-hover:w-24 transition-all duration-300" />
-              </button>
+            /* Open Invitation prompt */
+            <div className="flex flex-col items-center animate-pulse">
+              <span className="text-stone-900 font-script text-3xl sm:text-4xl">
+                Open Invitation
+              </span>
+              <span className="w-20 h-[1px] bg-stone-800 mt-0.5" />
+              <span className="font-cinzel text-[9px] sm:text-[10px] tracking-[0.25em] uppercase text-stone-600 mt-1.5">
+                Tap anywhere to open
+              </span>
             </div>
           )}
 
@@ -122,9 +155,14 @@ export default function LoadingScreen({
           {/* Only appears once music has fully loaded */}
           {isMusicLoaded && (
             <button
-              onClick={onToggleMusic}
+              type="button"
+              data-music-toggle="true"
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleMusic(e);
+              }}
               aria-label={isMuted ? 'Unmute background music' : 'Mute background music'}
-              className="mt-3 p-1.5 bg-transparent text-stone-900 hover:opacity-70 active:scale-90 transition-all duration-300 animate-fadeIn cursor-pointer flex items-center justify-center"
+              className="mt-3 p-1.5 bg-transparent text-stone-900 hover:opacity-70 active:scale-90 transition-all duration-300 animate-fadeIn cursor-pointer flex items-center justify-center pointer-events-auto"
               title={isMuted ? 'Unmute' : 'Mute'}
             >
               {isMuted ? (
