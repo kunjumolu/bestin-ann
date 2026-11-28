@@ -1125,7 +1125,7 @@ export default function LandingPage({ preloadedBundle }) {
         {/* Full-Page Reception Image (converted WebP with seamless bottom blend into RSVP grass) */}
         <img
           src="/reception.webp"
-          alt="Wedding Reception - Alen & Ammu"
+          alt="Wedding Reception - Jubin & Saliny"
           onLoad={() => setIsReceptionImgLoaded(true)}
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none z-10"
           style={{
