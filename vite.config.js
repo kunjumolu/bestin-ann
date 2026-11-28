@@ -14,10 +14,10 @@ function resolveSiteUrl(env) {
     env.VERCEL_URL ||
     env.URL ||
     env.CF_PAGES_URL ||
-    '';
+    'https://jubinsaliny.vercel.app';
 
   const trimmed = raw.trim().replace(/\/+$/, '');
-  if (!trimmed) return '';
+  if (!trimmed) return 'https://jubinsaliny.vercel.app';
   return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
 }
 
@@ -26,19 +26,10 @@ function socialMetaPlugin(siteUrl) {
     name: 'social-meta-absolute-urls',
     transformIndexHtml(html) {
       if (!siteUrl) return html;
-
       const thumbUrl = `${siteUrl}/thumb.jpg`;
-      const extraTags = [
-        `    <link rel="canonical" href="${siteUrl}/" />`,
-        `    <meta property="og:url" content="${siteUrl}/" />`,
-        ...(thumbUrl.startsWith('https://')
-          ? [`    <meta property="og:image:secure_url" content="${thumbUrl}" />`]
-          : []),
-      ].join('\n');
-
       return html
-        .replaceAll('content="/thumb.jpg"', `content="${thumbUrl}"`)
-        .replace('</head>', `${extraTags}\n  </head>`);
+        .replaceAll('https://jubinsaliny.vercel.app/thumb.jpg', thumbUrl)
+        .replaceAll('https://jubinsaliny.vercel.app/', `${siteUrl}/`);
     },
   };
 }
