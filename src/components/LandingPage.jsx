@@ -17,11 +17,11 @@ import {
 // Scroll frame 821 to 940: Smooth full-screen Thank You closing page after RSVP
 const TOTAL_SCROLL_FRAMES = 940;
 
-// Google Apps Script Web App URL for Sheet ID: 1bTVNuSTGGOsWoX_J9q1eJFiIGxNLfGVEFvzGT3Lkge0
+// Google Apps Script Web App URL for Sheet ID: 1Cj4mWlqVB0F5aAygAkyhu_A_2bLc0IigCx7ooo00Iiw
 // Set VITE_RSVP_SHEET_URL in .env or paste the deployed https://script.google.com/macros/s/.../exec URL below
 const RSVP_GOOGLE_SCRIPT_URL =
   import.meta.env.VITE_RSVP_SHEET_URL ||
-  'https://script.google.com/macros/s/AKfycbzwqCd3Mpee_yLnTeLgFID8yJnmufKuj7QOrj7xaVDGK4IrscuCAdIpSWOmRmFjOECi2g/exec';
+  'https://script.google.com/macros/s/AKfycbzGqQ25EibS_OVi99E3piaVTeLOxiUK8kqPrIl5hxa6hJfdtqbLFXjlDzHhV-OXD5UaBg/exec';
 
 export default function LandingPage({ preloadedBundle }) {
   const containerRef = useRef(null);
@@ -44,7 +44,7 @@ export default function LandingPage({ preloadedBundle }) {
   const [isSubmittingRsvp, setIsSubmittingRsvp] = useState(false);
   const [rsvpSubmitted, setRsvpSubmitted] = useState(() => {
     try {
-      const saved = localStorage.getItem('alen_ammu_rsvp');
+      const saved = localStorage.getItem('jubin_saliny_rsvp');
       return saved ? JSON.parse(saved) : null;
     } catch {
       return null;
@@ -105,7 +105,7 @@ export default function LandingPage({ preloadedBundle }) {
 
       setRsvpSubmitted(submission);
       try {
-        localStorage.setItem('alen_ammu_rsvp', JSON.stringify(submission));
+        localStorage.setItem('jubin_saliny_rsvp', JSON.stringify(submission));
       } catch { }
       confetti({
         particleCount: 75,
@@ -1343,7 +1343,7 @@ export default function LandingPage({ preloadedBundle }) {
           <source srcSet="/rsvp.webp" type="image/webp" />
           <img
             src="/rsvp.png"
-            alt="RSVP - Alen & Ammu"
+            alt="RSVP - Jubin & Saliny"
             className="w-full h-full object-cover object-center pointer-events-none select-none"
             style={{
               maskImage: 'linear-gradient(to bottom, transparent 0%, black 12%, black 100%)',
