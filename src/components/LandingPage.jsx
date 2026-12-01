@@ -17,11 +17,11 @@ import {
 // Scroll frame 821 to 940: Smooth full-screen Thank You closing page after RSVP
 const TOTAL_SCROLL_FRAMES = 940;
 
-// Google Apps Script Web App URL for Sheet ID: 1Cj4mWlqVB0F5aAygAkyhu_A_2bLc0IigCx7ooo00Iiw
+// Google Apps Script Web App URL for Sheet ID: 1cuhTP5AFgClVWPMRQM2geztxKyD5oh1jT01IHSBeRGo
 // Set VITE_RSVP_SHEET_URL in .env or paste the deployed https://script.google.com/macros/s/.../exec URL below
 const RSVP_GOOGLE_SCRIPT_URL =
   import.meta.env.VITE_RSVP_SHEET_URL ||
-  'https://script.google.com/macros/s/AKfycbzGqQ25EibS_OVi99E3piaVTeLOxiUK8kqPrIl5hxa6hJfdtqbLFXjlDzHhV-OXD5UaBg/exec';
+  '';
 
 export default function LandingPage({ preloadedBundle }) {
   const containerRef = useRef(null);
