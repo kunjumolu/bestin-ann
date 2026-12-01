@@ -90,7 +90,7 @@ export default function LoadingScreen({
       {/* Background Image: loading.webp with high priority, instant load, and smooth fade-in */}
       <img
         src="/loading.webp"
-        alt="Jubin & Saliny Wedding"
+        alt="Bestin & Ann Mariya Wedding"
         fetchpriority="high"
         decoding="async"
         onLoad={() => {
@@ -111,9 +111,9 @@ export default function LoadingScreen({
           Wedding Invitation
         </p>
 
-        {/* Minimal Couple Names in Great Vibes font */}
-        <h1 className="font-script text-[42px] min-[360px]:text-5xl sm:text-6xl text-stone-900 leading-tight">
-          Jubin &amp; Saliny
+        {/* Minimal Couple Names in Great Vibes font (Pinyon Script 'A' for a clear pointed capital A) */}
+        <h1 className="font-script text-[28px] min-[360px]:text-[34px] sm:text-[40px] text-stone-900 leading-tight whitespace-nowrap">
+          Bestin &amp; <span className="font-pinyon text-[1.08em]">A</span>nn Mariya
         </h1>
 
         {/* Minimal 2D Loading / Open Action */}
