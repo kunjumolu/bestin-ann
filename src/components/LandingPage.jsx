@@ -696,7 +696,7 @@ export default function LandingPage({ preloadedBundle }) {
               transform: `translateY(${l3Y}px)`,
             }}
           >
-            AMBAYATHODE, KELAKAM
+            AMBAYATHODE, KOTTIYOOR
           </h2>
           <div
             className="mt-3.5 transition-all duration-100 ease-out"
