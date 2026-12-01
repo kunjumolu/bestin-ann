@@ -14,10 +14,10 @@ function resolveSiteUrl(env) {
     env.VERCEL_URL ||
     env.URL ||
     env.CF_PAGES_URL ||
-    'https://jubinsaliny.vercel.app';
+    'https://bestin-ann.vercel.app';
 
   const trimmed = raw.trim().replace(/\/+$/, '');
-  if (!trimmed) return 'https://jubinsaliny.vercel.app';
+  if (!trimmed) return 'https://bestin-ann.vercel.app';
   return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
 }
 
@@ -28,8 +28,8 @@ function socialMetaPlugin(siteUrl) {
       if (!siteUrl) return html;
       const thumbUrl = `${siteUrl}/thumb.jpg`;
       return html
-        .replaceAll('https://jubinsaliny.vercel.app/thumb.jpg', thumbUrl)
-        .replaceAll('https://jubinsaliny.vercel.app/', `${siteUrl}/`);
+        .replaceAll('https://bestin-ann.vercel.app/thumb.jpg', thumbUrl)
+        .replaceAll('https://bestin-ann.vercel.app/', `${siteUrl}/`);
     },
   };
 }

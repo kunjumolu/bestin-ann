@@ -44,7 +44,7 @@ export default function LandingPage({ preloadedBundle }) {
   const [isSubmittingRsvp, setIsSubmittingRsvp] = useState(false);
   const [rsvpSubmitted, setRsvpSubmitted] = useState(() => {
     try {
-      const saved = localStorage.getItem('jubin_saliny_rsvp');
+      const saved = localStorage.getItem('bestin_ann_rsvp');
       return saved ? JSON.parse(saved) : null;
     } catch {
       return null;
@@ -105,7 +105,7 @@ export default function LandingPage({ preloadedBundle }) {
 
       setRsvpSubmitted(submission);
       try {
-        localStorage.setItem('jubin_saliny_rsvp', JSON.stringify(submission));
+        localStorage.setItem('bestin_ann_rsvp', JSON.stringify(submission));
       } catch { }
       confetti({
         particleCount: 75,
@@ -1358,7 +1358,7 @@ export default function LandingPage({ preloadedBundle }) {
           <source srcSet="/rsvp.webp" type="image/webp" />
           <img
             src="/rsvp.png"
-            alt="RSVP - Jubin & Saliny"
+            alt="RSVP - Bestin & Ann Mariya"
             className="w-full h-full object-cover object-center pointer-events-none select-none"
             style={{
               maskImage: 'linear-gradient(to bottom, transparent 0%, black 12%, black 100%)',

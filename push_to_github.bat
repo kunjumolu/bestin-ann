@@ -1,5 +1,5 @@
 @echo off
-title Push to Git - Jubin and Saliny
+title Push to Git - Bestin and Ann Mariya
 setlocal enabledelayedexpansion
 
 :: Set tools in PATH
@@ -7,7 +7,7 @@ set "PATH=%LOCALAPPDATA%\Programs\nodejs;%LOCALAPPDATA%\Programs\MinGit\cmd;%LOC
 cd /d "%~dp0"
 
 echo ========================================================
-echo   JUBIN ^& SALINY WEDDING - GIT PUSH HELPER
+echo   BESTIN ^& ANN MARIYA WEDDING - GIT PUSH HELPER
 echo ========================================================
 echo.
 
@@ -38,14 +38,14 @@ if not "!CHANGES!"=="" (
 )
 
 echo.
-echo Pushing to GitHub (https://github.com/theerthaanilkumar/Jubin-and-Saliny.git)...
+echo Pushing to GitHub (https://github.com/kunjumolu/bestin-ann.git)...
 git push origin main
 
 echo.
 if %ERRORLEVEL% equ 0 (
     echo ========================================================
     echo   SUCCESS! All changes are live on GitHub!
-    echo   Repo: https://github.com/theerthaanilkumar/Jubin-and-Saliny
+    echo   Repo: https://github.com/kunjumolu/bestin-ann
     echo ========================================================
 ) else (
     echo ========================================================
