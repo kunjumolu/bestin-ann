@@ -21,7 +21,7 @@ const TOTAL_SCROLL_FRAMES = 940;
 // Set VITE_RSVP_SHEET_URL in .env or paste the deployed https://script.google.com/macros/s/.../exec URL below
 const RSVP_GOOGLE_SCRIPT_URL =
   import.meta.env.VITE_RSVP_SHEET_URL ||
-  '';
+  'https://script.google.com/macros/s/AKfycbwKxwmGx6xSTkNA-065cd42U2Mu7hNh3-oyst33kJPWUTvWhxYSsQ8GcGy8ky5qavJ2/exec';
 
 export default function LandingPage({ preloadedBundle }) {
   const containerRef = useRef(null);
